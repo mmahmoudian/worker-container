@@ -100,7 +100,11 @@ func_start() {
     fi
 
     info "Starting worker..."
-    cd "$WORKER_DIR"
+    if ! cd "${WORKER_DIR}"; then
+        err "Could not enter the '${WORKER_DIR}'!"
+        exit 1
+    fi
+    
     $DOCKER compose up -d
 
     sleep 3
@@ -172,9 +176,14 @@ func_kill() {
         warn "No container is running"
     fi
     info "Force stopping container..."
-    cd "$WORKER_DIR"
-    $DOCKER compose down
-    ok "Container stopped"
+    
+    if cd "${WORKER_DIR}"; then
+        $DOCKER compose down
+        ok "Container stopped"
+    else
+        err "Could not enter the '${WORKER_DIR}'!"
+        exit 1
+    fi
 }
 
 # ── Live logs ─────────────────────────────────────────────────────────────────
@@ -371,7 +380,10 @@ func_reinstall() {
 
     echo ""
     info "Step 1/5 — Stopping container..."
-    cd "$WORKER_DIR"
+    if ! cd "${WORKER_DIR}"; then
+        err "Could not enter the '${WORKER_DIR}'!"
+        exit 1
+    fi
     $DOCKER compose down 2>/dev/null || true
     sleep 2
 
@@ -394,7 +406,10 @@ func_reinstall() {
     ok "Docker cache cleared"
 
     info "Step 4/5 — Rebuilding image (no cache)..."
-    cd "$WORKER_DIR"
+    if ! cd "${WORKER_DIR}"; then
+        err "Could not enter the '${WORKER_DIR}'!"
+        exit 1
+    fi
 
     local compose_args="-f docker-compose.yml"
     local compute; compute=$(env_get "COMPUTE_MODE" "cpu")
