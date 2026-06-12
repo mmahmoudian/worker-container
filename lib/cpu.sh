@@ -73,7 +73,9 @@ parse_duration_secs() {
 }
 
 format_secs() {
-    local secs=$1 d=$(( secs / 86400 )) h=$(( (secs % 86400) / 3600 ))
+    local secs=$1
+    local d=$(( secs / 86400 ))
+    local h=$(( (secs % 86400) / 3600 ))
     local m=$(( (secs % 3600) / 60 ))
     [[ $d -gt 0 ]] && echo "${d}d ${h}h ${m}m" || \
     [[ $h -gt 0 ]] && echo "${h}h ${m}m" || echo "${m}m"
