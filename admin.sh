@@ -483,7 +483,10 @@ draw_header() {
     local limited_flag; [[ -n "$cpuset" ]] && limited_flag=true || limited_flag=false
 
     local pct=$(( current * 100 / total ))
-    local bar_len=28 filled=$(( current * bar_len / total )) bar="" i
+    local bar_len=28
+    local filled=$(( current * bar_len / total ))
+    local bar=""
+    local i
     for (( i=0; i<bar_len; i++ )); do
         [[ $i -lt $filled ]] && bar+="█" || bar+="░"
     done
