@@ -188,7 +188,7 @@ func_log() {
     fi
     info "Following logs (Ctrl+C to exit)..."
     echo ""
-    $DOCKER logs -f "$cid"
+    $DOCKER logs --since='1h' -f "$cid"
 }
 
 # ── CPU management ───────────────────────────────────────────────────────────
